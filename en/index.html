@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="https://xerxex52.github.io/Sky-Hangar/en/">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../style.css?v=4">
+  <link rel="stylesheet" href="../style.css?v=5">
   <link rel="stylesheet" href="../simorgh-catalogue.css">
   <meta property="og:title" content="Sky Hangar">
   <meta property="og:description" content="Build planes and rockets, fly them, and find out why they fly.">
@@ -151,6 +151,31 @@
       </div>
     </section>
 
+    <section class="videos" aria-labelledby="videos-title">
+      <h2 id="videos-title">Videos</h2>
+      <div class="clips">
+        <figure class="clip">
+          <div class="frame">
+            <a class="player" href="https://www.youtube.com/shorts/u7VppCjXbh4" data-yt="u7VppCjXbh4" aria-label="Play the video “From a sheet of paper to Mars”">
+              <img src="../assets/videos/en-mars.jpg" width="540" height="960" loading="lazy" alt="">
+              <span class="play" aria-hidden="true"></span>
+            </a>
+          </div>
+          <figcaption>From a sheet of paper to Mars: 80 missions, from flight to space.</figcaption>
+        </figure>
+        <figure class="clip">
+          <div class="frame">
+            <a class="player" href="https://www.youtube.com/shorts/KH-uCydHgHI" data-yt="KH-uCydHgHI" aria-label="Play the video “Build your plane piece by piece… and it flies!”">
+              <img src="../assets/videos/en-plane.jpg" width="540" height="960" loading="lazy" alt="">
+              <span class="play" aria-hidden="true"></span>
+            </a>
+          </div>
+          <figcaption>Build your plane piece by piece… and it flies!</figcaption>
+        </figure>
+      </div>
+      <p class="note">The videos come from YouTube: nothing loads until you tap one.</p>
+    </section>
+
     <section class="features" aria-label="What you do in the app">
       <article class="feature">
         <h3><span class="dot" style="background:#E05924"></span>Hangars to build in</h3>
@@ -193,5 +218,19 @@
       <span><a href="../privacy.html#en">Privacy</a> · <a href="../support.html#en">Support</a> · <a href="../" hreflang="fr" lang="fr">Français</a></span>
     </div>
   </footer>
+  <script>
+    // Each video loads from YouTube only once it is tapped.
+    document.querySelectorAll('.player[data-yt]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.yt + '?autoplay=1&playsinline=1&rel=0';
+        frame.title = link.getAttribute('aria-label');
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        link.replaceWith(frame);
+      });
+    });
+  </script>
 </body>
 </html>

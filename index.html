@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="en" href="https://xerxex52.github.io/Sky-Hangar/en/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="simorgh-catalogue.css">
   <meta property="og:title" content="Hangar du Ciel">
   <meta property="og:description" content="Construis des avions et des fusées, fais-les voler, et comprends pourquoi ils volent.">
@@ -151,6 +151,31 @@
       </div>
     </section>
 
+    <section class="videos" aria-labelledby="videos-title">
+      <h2 id="videos-title">Vidéos</h2>
+      <div class="clips">
+        <figure class="clip">
+          <div class="frame">
+            <a class="player" href="https://www.youtube.com/shorts/q4zAHxtEFOo" data-yt="q4zAHxtEFOo" aria-label="Lire la vidéo « D’une feuille de papier jusqu’à Mars »">
+              <img src="assets/videos/fr-mars.jpg" width="540" height="960" loading="lazy" alt="">
+              <span class="play" aria-hidden="true"></span>
+            </a>
+          </div>
+          <figcaption>D’une feuille de papier jusqu’à Mars : 80 missions, de l’aviation à l’espace.</figcaption>
+        </figure>
+        <figure class="clip">
+          <div class="frame">
+            <a class="player" href="https://www.youtube.com/shorts/wS9AFHUof14" data-yt="wS9AFHUof14" aria-label="Lire la vidéo « Construis ton avion pièce par pièce… et il vole ! »">
+              <img src="assets/videos/fr-avion.jpg" width="540" height="960" loading="lazy" alt="">
+              <span class="play" aria-hidden="true"></span>
+            </a>
+          </div>
+          <figcaption>Construis ton avion pièce par pièce… et il vole !</figcaption>
+        </figure>
+      </div>
+      <p class="note">Les vidéos viennent de YouTube : rien n’est chargé tant que tu n’appuies pas dessus.</p>
+    </section>
+
     <section class="features" aria-label="Ce que l’on fait dans l’app">
       <article class="feature">
         <h3><span class="dot" style="background:#E05924"></span>Des hangars pour construire</h3>
@@ -193,5 +218,19 @@
       <span><a href="privacy.html">Confidentialité</a> · <a href="support.html">Assistance</a> · <a href="en/" hreflang="en" lang="en">English</a></span>
     </div>
   </footer>
+  <script>
+    // Each video loads from YouTube only once it is tapped.
+    document.querySelectorAll('.player[data-yt]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.yt + '?autoplay=1&playsinline=1&rel=0';
+        frame.title = link.getAttribute('aria-label');
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        link.replaceWith(frame);
+      });
+    });
+  </script>
 </body>
 </html>
