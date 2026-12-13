@@ -73,6 +73,8 @@ h1 { margin: 0; font-size: clamp(38px, 6vw, 60px); line-height: 1.05; font-weigh
 .videos h2 { margin: 0 0 20px; font-size: clamp(26px, 4vw, 34px); line-height: 1.15; }
 .clips { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 30px 40px; justify-content: center; }
 .clip { margin: 0; }
+.trailer { max-width: 760px; margin: 0 auto 30px; }
+.trailer .frame { aspect-ratio: 4 / 3; }
 .frame { position: relative; aspect-ratio: 9 / 16; border: 1.5px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--night); box-shadow: 0 8px 22px rgba(19, 37, 59, .10); }
 .frame > .player, .frame > iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
 .player img { display: block; width: 100%; height: 100%; object-fit: cover; }
